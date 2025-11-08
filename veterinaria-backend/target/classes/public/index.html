@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veterinaria - Sistema de Gestión</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="contenedor">
+    <header>
+        <h1>🐾 Veterinaria "Mascotas Felices"</h1>
+        <p>Sistema de Gestión de Mascotas</p>
+    </header>
+
+    <main>
+        <section id="lista-mascotas">
+            <h2>📋 Lista de Mascotas</h2>
+            <button onclick="cargarMascotas()">🔄 Actualizar Lista</button>
+            <div id="contenedor-mascotas"></div>
+        </section>
+
+        <section id="crear-mascota">
+            <h2>➕ Crear Nueva Mascota</h2>
+            <form id="formulario-mascota">
+                <div class="grupo-formulario">
+                    <label for="clienteId">Dueño:</label>
+                    <select id="clienteId" required>
+                        <option value="">Cargando clientes...</option>
+                    </select>
+                </div>
+                <div class="grupo-formulario">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" required>
+                </div>
+                <div class="grupo-formulario">
+                    <label for="especie">Especie:</label>
+                    <select id="especie" required>
+                        <option value="">Seleccionar...</option>
+                        <option value="Perro">Perro</option>
+                        <option value="Gato">Gato</option>
+                        <option value="Loro">Loro</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+                <div class="grupo-formulario">
+                    <label for="raza">Raza:</label>
+                    <input type="text" id="raza" required>
+                </div>
+                <div class="grupo-formulario">
+                    <label for="fechaNacimiento">Fecha de Nacimiento:</label>
+                    <input type="date" id="fechaNacimiento" required>
+                </div>
+                <button type="submit">Crear Mascota</button>
+            </form>
+        </section>
+
+        <section id="historial-medico">
+            <h2>🏥 Historial Médico</h2>
+            <div class="grupo-formulario">
+                <label for="mascotaId">Seleccionar Mascota:</label>
+                <select id="mascotaId" onchange="cargarHistorial()">
+                    <option value="">Seleccionar mascota...</option>
+                </select>
+            </div>
+            <div id="contenedor-historial"></div>
+        </section>
+    </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
